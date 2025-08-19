@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "LeadMasters Exam API",
+    "_postman_id": "leadmasters-collection-001",
+    "description": "API collection for testing LeadMasters Exam backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rudra\",\n  \"email\": \"rudra@example.com\",\n  \"password\": \"test123\"\n}"
+        },
+        "url": { "raw": "http://localhost:4000/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api","auth","register"] }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"rudra@example.com\",\n  \"password\": \"test123\"\n}"
+        },
+        "url": { "raw": "http://localhost:4000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api","auth","login"] }
+      }
+    },
+    {
+      "name": "Start Exam",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Cookie", "value": "lm_jwt={{jwt}}" }
+        ],
+        "url": { "raw": "http://localhost:4000/api/exam/start", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api","exam","start"] }
+      }
+    },
+    {
+      "name": "Submit Exam",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Cookie", "value": "lm_jwt={{jwt}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"0\": 2,\n    \"1\": 1,\n    \"2\": 0\n  }\n}"
+        },
+        "url": { "raw": "http://localhost:4000/api/exam/submit", "protocol": "http", "host": ["localhost"], "port": "4000", "path": ["api","exam","submit"] }
+      }
+    }
+  ]
+}
